@@ -11,27 +11,23 @@
         <!-- Contact form -->
         <div class="col-sm-6">
             <form role="form" name="ajax-form" id="ajax-form" action="contactprocess.php" method="post" class="form-main">
+                <?php echo csrf_field(); ?>
 
                 <div class="form-group">
                     <label for="name2">Name</label>
-                    <input class="form-control" id="name2" name="name" onblur="if(this.value == '') this.value='Name'"
-                        onfocus="if(this.value == 'Name') this.value=''" type="text" value="Name">
+                    <input class="form-control" id="name2" name="name" type="text" autocomplete="name" required>
                     <div class="error" id="err-name" style="display: none;">Please enter name</div>
                 </div> <!-- /Form-name -->
 
                 <div class="form-group">
                     <label for="email2">Email</label>
-                    <input class="form-control" id="email2" name="email" type="text"
-                        onfocus="if(this.value == 'E-mail') this.value='';"
-                        onblur="if(this.value == '') this.value='E-mail';" value="E-mail">
+                    <input class="form-control" id="email2" name="email" type="email" autocomplete="email" required>
                     <div class="error" id="err-emailvld" style="display: none;">E-mail is not a valid format</div>
                 </div> <!-- /Form-email -->
 
                 <div class="form-group">
                     <label for="message2">Message</label>
-                    <textarea class="form-control" id="message2" name="message" rows="5"
-                        onblur="if(this.value == '') this.value='Message'"
-                        onfocus="if(this.value == 'Message') this.value=''">Message</textarea>
+                    <textarea class="form-control" id="message2" name="message" rows="5" required></textarea>
 
                     <div class="error" id="err-message" style="display: none;">Please enter message</div>
                 </div> <!-- /col -->
@@ -71,14 +67,12 @@
                     <a class="btn-floating blue accent-1">
                         <i class="icon-room"></i>
                     </a>
-                    <p>info@gmail.com</p>
-                    <p class="mb-0">sale@gmail.com</p>
+                    <p><a href="mailto:clecks.emarket@gmail.com">clecks.emarket@gmail.com</a></p>
                 </div>
             </div>
             <div class="contact-map">
-                <iframe src="https://maps.google.com/maps?q=the%20british%20college&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                    frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
-                    style="width: 100%; height: 360px;"></iframe>
+                <iframe title="Map of The British College" src="https://maps.google.com/maps?q=the%20british%20college&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                    style="width: 100%; height: 360px; border: 0;"></iframe>
             </div>
         </div><!-- end col -->
 
@@ -89,16 +83,12 @@
 </div>
 <div class="container" style="color:black;">
     <blockquote class="blockquote">
-        <p>You have several options: you can call us at (512)-656-4348, send us an email at clecks.emarket@gmail.com, or
-            fill the form on the "Contact" tab on our website. We’ll gather details about your queries and then we’ll
-            try to think based on your unique preferences.</p>
+        <p>Email <a href="mailto:clecks.emarket@gmail.com">clecks.emarket@gmail.com</a>, call 01677767, or use the form. The address above is in Kathmandu.</p>
     </blockquote>
     <div class="container-fluid" style="text-align:center;">
-        <h3>Our Partners and Sponsers</h3>
-        <ul>
-            <p>Sponser: Leeds beckket University./ The british College.</p>
-            <p>Project Manager: Rohit Raj Pandey.</p>
-        </ul></strong>
+        <h3>Sponsors</h3>
+        <p>Leeds Beckett University. The British College.</p>
+        <p>Project manager: Rohit Raj Pandey.</p>
     </div>
 </div>
 <style>

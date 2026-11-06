@@ -9,52 +9,53 @@ include'Header.php';
 <body>
 
     <div class="container">
-        <form method="post" action="record.php" onsubmit="return Validate()" name="vform">
+        <form method="post" action="record.php" name="vform">
+            <?php echo csrf_field(); ?>
 
             <div class="caption" class="formInput">
-                <h2 id="h2">Create a Secure Account</h2>
-                <p id="p">Welcome to the ClecksE-market</p>
+                <h2 id="h2">Create an account</h2>
+                <p id="p">Cleck E-market</p>
             </div>
             <div id="username_div" class="formInput">
-                <label>Username</label> <br>
-                <input type="text" name="username" class="textInput">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" class="textInput" autocomplete="username" required>
                 <div id="name_error"></div>
             </div>
 
             <div id="email_div" class="formInput">
-                <label>Email</label> <br>
-                <input type="text" name="email" class="textInput">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" class="textInput" autocomplete="email" required>
                 <div id="email_error"></div>
             </div>
 
             <div id="password_div" class="formInput">
-                <label>Password</label> <br>
-                <input type="password" name="password" class="textInput">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" class="textInput" autocomplete="new-password" minlength="12" required>
                 <div id="password_error"></div>
             </div>
 
             <div id="pass_confirm_div" class="formInput">
-                <label>Confirm Password</label> <br>
-                <input type="password" name="password_confirm" class="textInput">
+                <label for="password_confirm">Confirm password</label>
+                <input type="password" name="password_confirm" id="password_confirm" class="textInput" autocomplete="new-password" minlength="12" required>
                 <div id="pass_confirm_error"></div>
             </div>
 
             <div id="mobile_div" class="formInput">
-                <label>Mobile No</label> <br>
-                <input type="text" name="mobile" class="textInput">
+                <label for="mobile">Mobile number</label>
+                <input type="tel" name="mobile" id="mobile" class="textInput" autocomplete="tel" required>
                 <div id="mobile_error"></div>
             </div>
 
             <div id="address_div" class="formInput">
-                <label>Address</label> <br>
-                <input type="text" name="address" class="textInput">
+                <label for="address">Address</label>
+                <input type="text" name="address" id="address" class="textInput" autocomplete="street-address" required>
                 <div id="address_error"></div>
             </div>
 
             <br>
             <div class="formInput">
-                <label for="GENDER">Choose your Gender</label>
-                <select name="gender" required>
+                <label for="gender">Gender</label>
+                <select name="gender" id="gender" required>
                     <option value="">Click To Select<i class="fas fa-angle-down"></i></option>
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -63,12 +64,11 @@ include'Header.php';
             </div>
 
             <div class="formInput">
-                <label for="Role">Choose your Role</label>
-                <select name="rolelist" required>
-                    <option value="">Click To Select<i class="fas fa-angle-down"></i></option>
+                <label for="rolelist">Account type</label>
+                <select name="rolelist" id="rolelist" required>
+                    <option value="">Select</option>
                     <option value="Customer">Customer</option>
                     <option value="Trader">Trader</option>
-                    <option value="Admin">Admin</option>
                 </select>
 
             </div>

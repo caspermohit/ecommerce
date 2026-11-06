@@ -1,79 +1,55 @@
 <?php
-include'config/database.php';
-session_start();
-// $paytime = date("m/d/Y");
+require_once __DIR__ . '/config/database.php';
 
-// $user_id = $_SESSION["USER_ID"]=12;
-if (isset($_POST['done'])) {
-//$product_id = $_GET['id'];
-//echo $product_id;
-$a = $_POST['taskoption'];
-$b = $_POST['timeoption'];
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($_POST['done'])) {
+    header('Location: checkout.php');
+    exit;
+}
+require_csrf();
 
-$uname= $_SESSION['username'];
-$sql="SELECT * FROM User1 WHERE Name='$uname'";
-$stid=oci_parse($con,$sql);
-oci_execute($stid);//
-$row=oci_fetch_array($stid);
-$user_id=$row['USER_ID']; //this is the session user_id, you can use this to replace constant values. (edited)
-
-
+$user = user_from_session($con);
+if (!$user) {
+    header('Location: login.php');
+    exit;
 }
 
-// user id should be added to it
-$qry ="SELECT * FROM CART WHERE USER_ID = $user_id";
-$stid = oci_parse($con, $qry);
-oci_execute($stid);
-
-while ($row=oci_fetch_array($stid))
-{
-$id = $row['CART_ID'];
-$user_id = $row['USER_ID'];
-$product_id = $row ['PRODUCT_ID'];
-$qty = $row ['QTY'];
-
-
+$day = (string) ($_POST['taskoption'] ?? '');
+$slot = (string) ($_POST['timeoption'] ?? '');
+$slots = ['10-13', '13-16', '16-19'];
+if (!in_array($slot, $slots, true) || !preg_match('/^[A-Za-z]+-\d{2}-\d{2}-\d{4}$/', $day)) {
+    header('Location: paydone.php');
+    exit;
 }
 
-/*echo "<br>";
-echo "Testing";
-echo $stock;
-echo $amount;
-*/
-date_default_timezone_set('Asia/Kathmandu');
-$date = date("m/d/Y");
+$userId = $user['USER_ID'];
+$cart = oci_parse($con, 'SELECT PRODUCT_ID, QTY FROM CART WHERE USER_ID = :id');
+oci_bind_by_name($cart, ':id', $userId);
+oci_execute($cart);
 
-//--------------------------------------------------------------------
-$qry = "INSERT into ORDER1 (ORDER_ID, TOTAL_ORDERS, PRODUCT_ID, PAYMENT_STATUS, ORDER_TIME, COLLECTION_SLOT, COLLECTION_DAY, DELIVER_STATUS)
-VALUES (SEQ_ORDER1.nextval,$qty, $product_id, 'Y', TO_DATE('$date', 'mm/dd/yyyy'), TO_CHAR('$a'),  TO_CHAR('$b'), 'Y' )";
-
-
-
-$stmt = oci_parse($con,$qry);
-$row= oci_execute($stmt);
-oci_free_statement($stmt);
-
-
-if ($row){
-echo "<br>";
-echo "<script>window.location='invoice.php'</script>";
+$qty = 0;
+$productId = 0;
+$insert = oci_parse(
+    $con,
+    "INSERT INTO ORDER1 (ORDER_ID, TOTAL_ORDERS, PRODUCT_ID, PAYMENT_STATUS, ORDER_TIME, COLLECTION_SLOT, COLLECTION_DAY, DELIVER_STATUS)
+     VALUES (SEQ_ORDER1.nextval, :qty, :product_id, 'Y', SYSDATE, :slot, :day, 'Y')"
+);
+oci_bind_by_name($insert, ':qty', $qty);
+oci_bind_by_name($insert, ':product_id', $productId);
+oci_bind_by_name($insert, ':slot', $slot);
+oci_bind_by_name($insert, ':day', $day);
+$placed = false;
+while ($row = oci_fetch_assoc($cart)) {
+    $qty = $row['QTY'];
+    $productId = $row['PRODUCT_ID'];
+    if (oci_execute($insert, OCI_NO_AUTO_COMMIT)) {
+        $placed = true;
+    }
 }
-
-//---------------------------------------------------------------------------
-//echo $stock; new value of stock
-
-oci_close($con);
-
-
-
-
-?>
-
-
-<!-- date_default_timezone_set('Asia/Kathmandu'); -->
-<!-- echo date("m/d/Y"); -->
-
-<!-- echo date("m/d/Y l:h:i:sa"); //complete date -->
-
-<!-- $var = date("m/d/Y"); -->
-<!-- echo $var; -->
+if ($placed) {
+    oci_commit($con);
+    header('Location: invoice.php');
+    exit;
+}
+oci_rollback($con);
+header('Location: checkout.php');
+exit;

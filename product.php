@@ -66,52 +66,7 @@
                     while($row=oci_fetch_array($stid))
                     {$IMAGE = htmlspecialchars($row['IMAGE'], ENT_QUOTES);
                 ?>
-                                    <div class="col-md-4">
-                                        <div style="border:1px solid #333; background-color:#f1f1f1; border-radius:5px;margin-bottom:8px; padding:20px;"
-                                            align="center">
-                                            <form method="post" action="add_cart.php">
-
-                                                <?php echo $IMAGE ? "<img src='{$IMAGE}' style='width:100px;height:100px;' />" : "No image found.";  ?><br />
-
-                                                <h4 class="text-info"><?php echo $row["PRODUCT_NAME"]; ?></h4>
-                                                <h4 class="text-info"><?php echo $row["CATEGORY"]; ?></h4>
-
-                                                <h4 class="text-info">£ <?php echo $row["PRICE"]; ?></h4>
-
-                                                <input type="number" name="hidden_quantity" value=""
-                                                    class="form-control" id="quantity" required />
-
-                                                <input type="hidden" name="hidden_name"
-                                                    value="<?php echo $row["PRODUCT_NAME"]; ?>" id="name" />
-
-                                                <input type="hidden" name="hidden_price"
-                                                    value="<?php echo $row["PRICE"]; ?>" id="price" />
-
-                                                <input type="hidden" name="hidden_id"
-                                                    value="<?php echo $row['PRODUCT_ID']; ?>">
-                                                <br>
-                                                <input type="submit" name="submit" value="Add to cart"
-                                                    class="btn btn-primary btn-block" autocomplete="off">
-
-
-
-
-
-
-                                                <div class="overlay">
-                                                    <h2 class="text">Information: <?php echo $row["INFORMATION"]?> </h2>
-                                                    <br>
-                                                    <h3 class="text-info1">Allergic info:
-                                                        <?php echo $row["ALLERGY_INFO"]?></h3>
-                                                </div>
-                                            </form>
-                                            <form method="post" action="review.php">
-                                                <input type="hidden" name="id" value="<?php echo $row["PRODUCT_ID"];?>">
-                                                <button style="margin-top:10px;" name="submit" type="submit"
-                                                    class="btn btn-outline-secondary">Reviews</button>
-                                            </form>
-                                        </div>
-                                    </div>
+                                    <?php echo product_card($row); ?>
                                     <?php
                     }
                 }
@@ -159,8 +114,8 @@
 
                                         <label class="d-flex form-check-label">
                                             <input type="checkbox" class="form-check-input product_check"
-                                                value="<?php echo $row['SHOP_NAME']; ?>" id="shop">
-                                            <?php echo $row['SHOP_NAME']; ?>
+                                                value="<?php echo h($row['SHOP_NAME']); ?>" id="shop">
+                                            <?php echo h($row['SHOP_NAME']); ?>
                                         </label>
                                     </div>
                                 </li>
@@ -188,8 +143,8 @@
 
                                         <label class="d-flex form-check-label">
                                             <input type="checkbox" class="form-check-input product_check"
-                                                value="<?php echo $row['CATEGORY'];?>" id="cat">
-                                            <?php echo $row['CATEGORY'];?>
+                                                value="<?php echo h($row['CATEGORY']);?>" id="cat">
+                                            <?php echo h($row['CATEGORY']);?>
                                         </label>
                                     </div>
                                 </li>

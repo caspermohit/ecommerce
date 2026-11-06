@@ -1,7 +1,7 @@
 <?php
-session_start();
- include'config/database.php';
- ?>
+require_once __DIR__ . '/config/database.php';
+$signedIn = user_from_session($con);
+?>
 
 <!DOCTYPE html>
 <HTML lang="en">
@@ -9,7 +9,7 @@ session_start();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cleck E-market</title>
     <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
@@ -37,9 +37,10 @@ session_start();
                 style=" margin-left:0px; height: 50px; width:150px; " alt="logo" src="image/logo.png"></a>
         <!---SEARCH-->
         <form class="form-inline" action="search.php" method="post">
+            <?php echo csrf_field(); ?>
             <div class="md-form my-0">
-                <input class="form-control mr-sm-2" type="text" name="search" placeholder="Search for products"
-                    aria-label="Search">
+                <label class="sr-only" for="search">Search</label>
+                <input class="form-control mr-sm-2" type="text" name="search" id="search" placeholder="Search for products">
             </div>
             <button class="btn btn-primary btn-shadow btn-rounded w-md" name="submit" type="submit">Search</button>
         </form>
@@ -76,33 +77,18 @@ session_start();
             <ul class="navbar-nav ml-auto nav-flex-icons">
 
                 <?php
-            if(isset($_SESSION['username'])){
-                $uname= $_SESSION['username'];
-                            $sql="SELECT * FROM User1 WHERE Name='$uname'";
-                             $stid=oci_parse($con,$sql);
-                            oci_execute($stid);//
-                            $row=oci_fetch_array($stid);
-                            echo'welcome!!!';
-                            echo'<br>';
-                            echo $row["NAME"];
-                            
-                        }
-                      
-                     
-                        else{
-                            echo '
-                            <a class="button" href="signup.php">register !!</a> 
-                     </button>
-                                
-                            ';
-                        }
-                        ?>
+            if ($signedIn) {
+                echo h($signedIn['NAME']);
+            } else {
+                echo '<a class="button" href="signup.php">Register</a>';
+            }
+            ?>
 
                 <li class=" nav-item dropdown">
                     <?php
-                         if(isset($_SESSION['username']))
+                         if ($signedIn)
                          {
-                       echo '<a class="nav-link icon-user dropdown-toggle" id="navbar"  data-toggle="dropdown"><b class="caret"></b></a>
+                       echo '<a class="nav-link icon-user dropdown-toggle" id="navbar" href="#" data-toggle="dropdown" aria-label="Account menu"><b class="caret"></b></a>
                         <ul class="dropdown-menu">
                             <li class="nav-item ">
                             <a href="logout.php" style="color:black;display:flex;justify-content: center;">Logout</a>
@@ -112,21 +98,21 @@ session_start();
                 <li class="nav-item ">
                     <?php
                         
-                         if(isset($_SESSION['username']))
+                         if ($signedIn)
                          {
-                         if($_SESSION['role']=="Customer")
+                         if ($signedIn['ROLE']=="Customer")
                          {
                              echo'<a class="nav-link" style="color:black;display:flex;justify-content: center;"  href="customerprofile.php">Myprofile</a>';
 
                          
                          }
-                         elseif($_SESSION['role']=="Admin")
+                         elseif ($signedIn['ROLE']=="Admin")
                          {
                              echo'<a class="nav-link" style="color:black;"  href="Admin/user_index.php">Dashboard</a>';
 
                          
                          }
-                         elseif($_SESSION['role']=="Trader")
+                         elseif ($signedIn['ROLE']=="Trader")
                          {
                              echo'<a class="nav-link" style="color:black;"  href="trader/index.php">Dashboard</a>';
 
@@ -140,18 +126,18 @@ session_start();
             </li>
             <li class="nav-item">
                 <?php
-                     if(!isset($_SESSION['username']))
+                     if (!$signedIn)
                          {
-                    echo'<a class="nav-link icon-user" id="navbar" data-toggle="modal" data-target="#elegantModalForm"></a>';
+                    echo '<a class="nav-link icon-user" id="navbar" href="#" data-toggle="modal" data-target="#elegantModalForm" aria-label="Sign in"></a>';
                          }
                          ?>
             </li>
             <?php
-            if(isset($_SESSION['username'])){
+            if ($signedIn) {
                             echo '
                                 <li class="nav-item">
-                <a class="nav-link waves-effect waves-light icon-shopping_cart ml-3" data-toggle="modal"
-                    data-target="#modalCart"></a>
+                <a class="nav-link waves-effect waves-light icon-shopping_cart ml-3" href="#" data-toggle="modal"
+                    data-target="#modalCart" aria-label="Cart"></a>
             </li>
                             ';
                         }
@@ -176,15 +162,16 @@ session_start();
     <!--navbar-->
 
     <!-- Modal  signin-->
-    <form action="login.php" method="post" onsubmit="return Validate()" name="lform">
-        <div class="modal fade" id="elegantModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <form action="login.php" method="post" name="lform">
+        <?php echo csrf_field(); ?>
+        <div class="modal fade" id="elegantModalForm" tabindex="-1" role="dialog" aria-labelledby="signInTitle"
             aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <!--Content-->
                 <div class="modal-content form-elegant">
                     <!--Header-->
                     <div class="modal-header text-center">
-                        <h3 class="modal-title w-100 dark-grey-text font-weight-bold my-3" id="myModalLabel">
+                        <h3 class="modal-title w-100 dark-grey-text font-weight-bold my-3" id="signInTitle">
                             <strong>Sign in</strong></h3><br>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
@@ -196,44 +183,19 @@ session_start();
                         <h5 class="text-danger text-center">
                         </h5>
                         <div id="username_div" class="md-form mb-5">
-                            <label data-error="wrong" data-success="right" for="Form-name">username</label>
-                            <input type="text" name="username" id="Form-name" class="form-control validate">
+                            <label for="Form-name">Username</label>
+                            <input type="text" name="username" id="Form-name" class="form-control" autocomplete="username" required>
                             <div id="name_error"></div>
                         </div>
 
                         <div id="password_div" class="md-form pb-3">
-                            <label data-error="wrong" data-success="right" for="Form-pass1">Your password</label>
-                            <input type="password" name="password" id="Form-pass1" class="form-control validate">
+                            <label for="Form-pass1">Password</label>
+                            <input type="password" name="password" id="Form-pass1" class="form-control" autocomplete="current-password" required>
                             <div id="password_error"></div>
-                        </div>
-                        <div id="rolelist_div" class="form-group">
-                            <label for="Role">Choose your Role</label>
-                            <select name="rolelist" value="">
-                                <option>Customer</option>
-                                <option>Trader</option>
-                                <option>Admin</option>
-                            </select>
-                            <div id="rolelist_error"></div>
                         </div>
 
                         <div class="text-center mb-3">
-                            <input type="submit" name="signin" value="Signin"
-                                class="btn btn-secondary btn-block btn-rounded z-depth-1a"> </input>
-                        </div>
-                        <p class="font-small dark-grey-text text-right d-flex justify-content-center mb-3 pt-2"> or
-                            Sign in
-                            with:</p>
-
-                        <div class="row my-3 d-flex justify-content-center">
-                            <!--Facebook-->
-                            <button type="button" class="btn btn-white btn-rounded mr-md-3 z-depth-1a"><i
-                                    class="icon-facebook"></i></button>
-                            <!--Twitter-->
-                            <button type="button" class="btn btn-white btn-rounded mr-md-3 z-depth-1a"><i
-                                    class="icon-twitter"></i></button>
-                            <!--Google +-->
-                            <button type="button" class="btn btn-white btn-rounded z-depth-1a"><i
-                                    class="icon-google-plus"></i></button>
+                            <button type="submit" name="signin" class="btn btn-primary btn-block">Sign in</button>
                         </div>
                     </div>
                     <!--Footer-->
@@ -280,39 +242,24 @@ session_start();
                             <?php
                             $totalprice = 0;
                             $num = 1;
-                            
-                            $uname= $_SESSION['username'];
-                            $sql="SELECT * FROM User1 WHERE Name='$uname'";
-                             $stid=oci_parse($con,$sql);
-                            oci_execute($stid);//
-                            $row=oci_fetch_array($stid);
-                            $user_id=$row['USER_ID'];
-                    $qry = "SELECT * FROM CART where USER_ID = $user_id";
+                            if ($signedIn) {
+                    $user_id = $signedIn['USER_ID'];
+                    $qry = 'SELECT c.QTY, p.PRODUCT_NAME, p.PRICE FROM CART c JOIN PRODUCT p ON p.PRODUCT_ID = c.PRODUCT_ID WHERE c.USER_ID = :id';
                     $stid = oci_parse($con, $qry);
+                    oci_bind_by_name($stid, ':id', $user_id);
                     oci_execute($stid);
-                    while($row =oci_fetch_assoc($stid)){
-                     
-                    $productid = $row['PRODUCT_ID'];
-                    $innerqry ="SELECT PRODUCT_NAME, PRICE ,DISCOUNT_ID FROM PRODUCT WHERE PRODUCT_ID= $productid";
-                    $stmt =oci_parse($con, $innerqry);
-                    oci_execute($stmt);
-                    while($rows =oci_fetch_assoc($stmt)) {
-                         
-                         $quantity= $row[ 'QTY'];
-                        
-                           $tnum = $num ++;  
-                          $total = $rows['PRICE'] * $row['QTY'];
-          $totalafterdiscount = $total;
-          $totalprice = $totalafterdiscount + $totalprice;                  
-                    
+                    while ($row = oci_fetch_assoc($stid)) {
+                           $tnum = $num++;
+                          $totalafterdiscount = $row['PRICE'] * $row['QTY'];
+          $totalprice = $totalafterdiscount + $totalprice;
                     ?>
                             <tr>
 
                                 <td><?php echo number_format($tnum) ?></td>
-                                <td><?php echo $rows["PRODUCT_NAME"]; ?></a></td>
-                                <td><?php echo $row["QTY"]; ?></td>
-                                <td>£<?php echo $rows["PRICE"]; ?></td>
-                                <td>£<?php echo $totalafterdiscount ?></td>
+                                <td><?php echo h($row['PRODUCT_NAME']); ?></td>
+                                <td><?php echo h($row['QTY']); ?></td>
+                                <td>£<?php echo h($row['PRICE']); ?></td>
+                                <td>£<?php echo h($totalafterdiscount); ?></td>
 
 
                                 <?php
@@ -429,17 +376,12 @@ session_start();
 <script>
 var username = document.forms['lform']['username'];
 var password = document.forms['lform']['password'];
-var rolelist = document.forms['lform']['rolelist'];
 
-// SELECTING ALL ERROR DISPLAY ELEMENTS
 var name_error = document.getElementById('name_error');
 var password_error = document.getElementById('password_error');
-var rolelist_error = document.getElementById('rolelist_error');
 
-// SETTING ALL EVENT LISTENERS
 username.addEventListener('blur', nameVerify, true);
 password.addEventListener('blur', passwordVerify, true);
-rolelist.addEventListener('blur', roleVerify, true);
 
 
 
@@ -482,13 +424,6 @@ function Validate() {
         return false;
     }
 
-    if (rolelist.value == "") {
-        rolelist.style.border = "1px solid red";
-        document.getElementById('rolelist_div').style.color = "red";
-        rolelist_error.textContent = "Role is required";
-        rolelist.focus();
-        return false;
-    }
 }
 // event handler functions
 function nameVerify() {
@@ -509,14 +444,6 @@ function passwordVerify() {
     }
 }
 
-function roleVerify() {
-    if (rolelist.value != "") {
-        rolelist.style.border = "1px solid #5e6e66";
-        document.getElementById('rolelist_div').style.color = "#5e6e66";
-        rolelist_error.innerHTML = "";
-        return true;
-    }
-}
 </script>
 <script>
 $('#button-a').click(function() {
@@ -524,9 +451,9 @@ $('#button-a').click(function() {
         imageUrl: 'image/lock.gif',
 
         imageAlt: 'Custom image',
-        title: 'Oops...',
-        text: 'Dear customer please login to access the cart!!',
-        confirmButtonText: " <u>ok</u>",
+        title: 'Sign in',
+        text: 'Sign in to see the cart.',
+        confirmButtonText: 'OK',
         width: 600,
         padding: '3em',
 

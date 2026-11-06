@@ -115,16 +115,19 @@ echo "<br>";
                             </div>
                             <div class="col-md-4">
                                 <form method="post" action="payment.php">
+                                    <?php echo csrf_field(); ?>
                                     Please pick up a collection slot as per convenience
 
                                     <?php echo"<br>" ?>
-                                    <select class="custom-select mr-sm-2" id="inlineFormCustomSelect" name="taskoption">
-                                        <option value=<?php echo $x1?>><?php echo $x1?></option>
-                                        <option value=<?php echo $y2?>><?php echo $y2?></option>
-                                        <option value=<?php echo $z3?>><?php echo $z3?></option>
+                                    <label for="collection-day">Collection day</label>
+                                    <select class="custom-select mr-sm-2" id="collection-day" name="taskoption">
+                                        <option value="<?php echo h($x1) ?>"><?php echo h($x1) ?></option>
+                                        <option value="<?php echo h($y2) ?>"><?php echo h($y2) ?></option>
+                                        <option value="<?php echo h($z3) ?>"><?php echo h($z3) ?></option>
                                     </select>
 
-                                    <select class="custom-select mr-sm-2" id="inlineFormCustomSelect" name="timeoption">
+                                    <label for="collection-slot">Collection time</label>
+                                    <select class="custom-select mr-sm-2" id="collection-slot" name="timeoption">
                                         <option value="10-13"><?php echo "10-13"?></option>
                                         <option value="13-16"><?php echo "13-16"?></option>
                                         <option value="16-19"><?php echo "16-19"?></option>
@@ -132,7 +135,7 @@ echo "<br>";
 
                                     <br>
                                     <br>
-                                    <button type="done" name="done" class="btn btn-success">Proceed to invoice</button>
+                                    <button type="submit" name="done" class="btn btn-success">Proceed to invoice</button>
                                 </form>
 
                             </div>

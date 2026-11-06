@@ -175,13 +175,14 @@ $sql="SELECT * FROM User1 WHERE Name='$uname'";
                                  
                                   <h6>          
                                 <form method="post" action="editpass.php">
+                                    <?php echo csrf_field(); ?>
                                     <table width="500px" cellspacing="0">
                                         <tr>
                                         <td height="50" width="100">
                                              <label for="password">Password:</label>
                                         </td>
                                         <td>
-                                             <input style="width:300px" type="text" name="pass"/>  
+                                             <input style="width:300px" type="password" name="pass" autocomplete="new-password" />  
                                              <input type="hidden" name="id" value="<?php echo $row['USER_ID'];?>"/> 
                                              <input  type="hidden" name="email" value="<?php echo $row['EMAIL'];?>"/> 
                                          </td>

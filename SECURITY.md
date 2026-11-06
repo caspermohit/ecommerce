@@ -1,21 +1,7 @@
-# Security Policy
+# Security
 
-## Supported Versions
+Cleck E-market is a PHP and Oracle shop. Send vulnerability reports to the repository owner. Do not put exploit detail in a public issue.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Database and mail passwords belong in `.env`, which is not committed. Copy `.env.example` and fill in the local values. Public signup can create a customer or a trader. It cannot create an admin. Pages under `Admin/` require a signed-in admin. Pages under `trader/` require a signed-in trader.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Passwords are stored as hashes. The `PASSWORD` column on `USER1` must be `VARCHAR2(255)`. An older plaintext password still signs in once, and that sign-in replaces it with a hash. Password-reset mail does not include the new password. Mail is sent only when `MAIL_USERNAME` and `MAIL_PASSWORD` are set.

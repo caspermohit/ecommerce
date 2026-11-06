@@ -12,29 +12,25 @@
         </ol>
         <div class="carousel-inner">
             <div class="carousel-item active">
-                <img src="image/ecommerce.jpg" class="d-block w-100" alt="...">
+                <img src="image/ecommerce.jpg" class="d-block w-100" alt="Produce at Cleck E-market">
                 <div class="carousel-caption d-none d-md-block">
 
-                    <h1 style="color:black;">Make your shopping easy!!!!</h1>
-                    <p style="color:black;font-size:20px;">We have huge variety of items for Clerkhuddersfax's people
-                    </p>
+                    <h1 style="color:black;">Cleck E-market</h1>
+                    <p style="color:black;font-size:20px;">Food from local shops in Cleckhuddersfax.</p>
                 </div>
             </div>
             <div class="carousel-item">
-                <img src="image/e-commerce.jpg" class="d-block w-100" alt="...">
+                <img src="image/e-commerce.jpg" class="d-block w-100" alt="Shop shelves">
                 <div class="carousel-caption d-none d-md-block">
-                    <h1 style=";">Save time Save Money Clerkhuddersfax people </h1>
-                    <p style="color:black;font-size:20px;">Clerkhuddersfax people have the easiest way to shop multiple
-                        Products in one place.</p>
+                    <h1 style="color:black;">One checkout for several shops</h1>
+                    <p style="color:black;font-size:20px;">Add items from more than one trader, then check out once.</p>
                 </div>
             </div>
             <div class="carousel-item">
-                <img src="image/slide-1.jpg" class="d-block w-100" alt="...">
+                <img src="image/slide-1.jpg" class="d-block w-100" alt="Market stall">
                 <div class="carousel-caption d-none d-md-block">
-                    <h1 style="color:rgb(121, 204, 219);">Time has come for the greatest time to save the money with
-                        exciting discounts and time by shopping at one place!</h1>
-                    <p style="color:rgb(121, 204, 219);font-size:50px;">Great sale!!!!!! on the new opening of
-                        <strong>Cleck E-market</strong>.</p>
+                    <h1 style="color:#083e4a;">Opening offers</h1>
+                    <p style="color:#083e4a;font-size:20px;">Discounts are shown on the product.</p>
                 </div>
             </div>
         </div>
@@ -52,20 +48,11 @@
     <div class="container-fluid padding">
         <div class="row welcome text-center">
             <div class="col-12">
-                <h1 class="display-4"><strong>The world of Clerck E-Market</strong></h1>
+                <h1 class="display-4">Cleck E-market</h1>
             </div>
             <hr>
             <div class="col-12">
-                <p class="lead">The Cleck E-market aim is to provide our customers best products please register an
-                    account to use our services.
-                    <strong>The Cleck E-market sets the standard for consistently exceptional customer service.
-                        Who else sells you greet you?.We do.“Our business is earning your trust” and we like doing that
-                        as fast as we can.
-                    </strong> Through word of mouth, a lot of hard work and a commitment to producingone-of-a-kind
-                    products,
-                    The Cleck E-market aim is to become one of the most beloved online Ecommerce Site in
-                    Clerkhuddersfax area.
-                    <a href="index.php">The Cleck E-market</a> </p>
+                <p class="lead">Cleck E-market lists food from traders in Cleckhuddersfax. Create an account to add items to a cart and check out.</p>
             </div>
         </div>
     </div>
@@ -86,66 +73,18 @@
                 <!-- Grid column -->
 
                 <?php
-$qry = "SELECT * FROM CART WHERE ROWNUM <= 6 ";
+$qry = "SELECT PRODUCT_ID FROM CART WHERE ROWNUM <= 6";
 $stmt = oci_parse($con, $qry);
 oci_execute($stmt);
-
-while($rows=oci_fetch_array($stmt)){
-$products= $rows['PRODUCT_ID'];
-
-
-$qry = "SELECT * FROM PRODUCT where PRODUCT_ID =$products";
-$stid = oci_parse($con, $qry);
-if(oci_execute($stid))
-{
-while($row=oci_fetch_array($stid))
-{$IMAGE = htmlspecialchars($row['IMAGE'], ENT_QUOTES);
-?>
-                <div class="col-md-4">
-                    <div style="border:1px solid #333; background-color:#f1f1f1; border-radius:5px;margin-bottom:8px; padding:20px;"
-                        align="center">
-                        <form method="post" action="add_cart.php">
-
-                            <?php echo $IMAGE ? "<img src='{$IMAGE}' style='width:100px;height:100px;' />" : "No image found.";  ?><br />
-
-                            <h4 class="text-info"><?php echo $row["PRODUCT_NAME"]; ?></h4>
-                            <h4 class="text-info"><?php echo $row["CATEGORY"]; ?></h4>
-
-                            <h4 class="text-info">£ <?php echo $row["PRICE"]; ?></h4>
-
-                            <input type="number" name="hidden_quantity" value="" class="form-control" id="quantity"
-                                required />
-
-                            <input type="hidden" name="hidden_name" value="<?php echo $row["PRODUCT_NAME"]; ?>"
-                                id="name" />
-
-                            <input type="hidden" name="hidden_price" value="<?php echo $row["PRICE"]; ?>" id="price" />
-
-                            <input type="hidden" name="hidden_id" value="<?php echo $row['PRODUCT_ID']; ?>">
-                            <br>
-                            <input type="submit" name="submit" value="Add to cart" class="btn btn-primary btn-block"
-                                autocomplete="off">
-
-
-
-
-
-
-                            <div class="overlay">
-                                <div class="text">information:<?php echo $row["INFORMATION"]; ?></div>
-                                <div class="text-info1">Allergic info:<?php echo $row["ALLERGY_INFO"]; ?></div>
-                            </div>
-                        </form>
-                        <form method="post" action="review.php">
-                            <input type="hidden" name="id" value="<?php echo $row["PRODUCT_ID"];?>">
-                            <button style="margin-top:10px;" name="submit" type="submit"
-                                class="btn btn-outline-secondary">Reviews</button>
-                        </form>
-                    </div>
-                </div>
-                <?php
-}
-}
+while ($rows = oci_fetch_array($stmt)) {
+    $products = $rows['PRODUCT_ID'];
+    $productQuery = oci_parse($con, "SELECT * FROM PRODUCT WHERE PRODUCT_ID = :id");
+    oci_bind_by_name($productQuery, ':id', $products);
+    if (oci_execute($productQuery)) {
+        while ($row = oci_fetch_array($productQuery)) {
+            echo product_card($row);
+        }
+    }
 }
 ?>
 
@@ -179,7 +118,7 @@ while($row=oci_fetch_array($stid))
 
                     <!-- Featured image -->
                     <div class="view-overlay rounded z-depth-1 mb-lg-0 mb-4">
-                        <a href="index.php"><img class="img-fluid" src="image/logo.png" alt="Sample image"></a>
+                        <a href="index.php"><img class="img-fluid" src="image/logo.png" alt="Cleck E-market"></a>
 
                     </div>
 
@@ -189,38 +128,8 @@ while($row=oci_fetch_array($stid))
                 <!-- Grid column -->
                 <div class="col-lg-7 col-md-6 mb-md-0 mb-4 mt-xl-4">
 
-                    <h1 class="font-weight-normal mb-4">About our <strong>Clerk E-market</strong> website</h1>
-                    <p class="text-muted">The Cleck E-market aim is to provide our customers best products please
-                        register an account to use our services.
-                        <sapn id="dots">...</sapn><span id="more"><strong>The Cleck E-market sets the standard for
-                                consistently exceptional customer service.
-                                Who else sells you greet you?.We do.“Our business is earning your trust” and we like
-                                doing that as fast as we can.
-                            </strong> Through word of mouth, a lot of hard work and a commitment to
-                            producingone-of-a-kind products,
-                            The Cleck E-market aim is to become one of the most beloved online Ecommerce Site in
-                            Clerkhuddersfax area.
-                            <a href="index.php">The Cleck E-market</a></span></p>
-                    <button class="btn btn-outline-primary mx-0" id="read" onclick="read()">read more</button>
-
-                    <script>
-                    var i = 0;
-
-                    function read() {
-                        if (!i) {
-                            document.getElementById("more").style.display = "inline";
-                            document.getElementById("dots").style.display = "none";
-                            document.getElementById("read").innerHTML = "read less";
-                            i = 1;
-                        } else {
-
-                            document.getElementById("more").style.display = "none";
-                            document.getElementById("dots").style.display = "inline";
-                            document.getElementById("read").innerHTML = "read more";
-                            i = 0;
-                        }
-                    }
-                    </script>
+                    <h2 class="font-weight-normal mb-4">Shops on this site</h2>
+                    <p class="text-muted">Fresh Mart, Fresh Bakery, Fresh Meat, Fish Shop, and Fresh Deli list products here. Open an account, then use the cart to collect from more than one shop.</p>
 
                 </div>
                 <!-- Grid column -->
@@ -240,7 +149,7 @@ while($row=oci_fetch_array($stid))
 
         <section class="text-center py-5">
 
-            <h1 class="mb-4 pb-2 lead font-weight-bold"><strong>The local Buzz,as seen in:</strong></h1>
+            <h2 class="mb-4 pb-2 lead font-weight-bold">Shops</h2>
 
             <!--  trader Logo carousel -->
             <div id="carouselExampleSlidesOnly" class="carousel slide" data-ride="carousel" data-interval="1800">
@@ -252,25 +161,25 @@ while($row=oci_fetch_array($stid))
 
                             <!--First column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/Fresh Mart.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/Fresh Mart.png" class="img-fluid px-4" alt="Fresh Mart">
                             </div>
                             <!--/First column-->
 
                             <!--Second column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/FreshBakery.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/FreshBakery.png" class="img-fluid px-4" alt="Fresh Bakery">
                             </div>
                             <!--/Second column-->
 
                             <!--Third column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/Fresh Meat.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/Fresh Meat.png" class="img-fluid px-4" alt="Fresh Meat">
                             </div>
                             <!--/Third column-->
 
                             <!--Fourth column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/FreshDeli.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/FreshDeli.png" class="img-fluid px-4" alt="Fresh Deli">
                             </div>
                             <!--/Fourth column-->
 
@@ -286,25 +195,25 @@ while($row=oci_fetch_array($stid))
 
                             <!--First column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/FishShop.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/FishShop.png" class="img-fluid px-4" alt="Fish Shop">
                             </div>
                             <!--/First column-->
 
                             <!--Second column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/Fresh Mart.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/Fresh Mart.png" class="img-fluid px-4" alt="Fresh Mart">
                             </div>
                             <!--/Second column-->
 
                             <!--Third column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/Fresh Meat.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/Fresh Meat.png" class="img-fluid px-4" alt="Fresh Meat">
                             </div>
                             <!--/Third column-->
 
                             <!--Fourth column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/FreshBakery.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/FreshBakery.png" class="img-fluid px-4" alt="Fresh Bakery">
                             </div>
                             <!--/Fourth column-->
 
@@ -320,25 +229,25 @@ while($row=oci_fetch_array($stid))
 
                             <!--First column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/FreshDeli.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/FreshDeli.png" class="img-fluid px-4" alt="Fresh Deli">
                             </div>
                             <!--/First column-->
 
                             <!--Second column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/FreshBakery.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/FreshBakery.png" class="img-fluid px-4" alt="Fresh Bakery">
                             </div>
                             <!--/Second column-->
 
                             <!--Third column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/Fresh Mart.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/Fresh Mart.png" class="img-fluid px-4" alt="Fresh Mart">
                             </div>
                             <!--/Third column-->
 
                             <!--Fourth column-->
                             <div class="col-lg-3 col-md-6 d-flex align-items-center justify-content-center">
-                                <img src="image/FishShop.png" class="img-fluid px-4" alt="Logo">
+                                <img src="image/FishShop.png" class="img-fluid px-4" alt="Fish Shop">
                             </div>
                             <!--/Fourth column-->
 
@@ -358,6 +267,16 @@ while($row=oci_fetch_array($stid))
 </body>
 <?php include 'footer.php';?>
 <style>
+.product-card {
+    position: relative;
+    border: 1px solid #333;
+    background-color: #f1f1f1;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
 .overlay {
     position: absolute;
     bottom: 0;

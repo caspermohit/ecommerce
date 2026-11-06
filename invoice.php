@@ -10,14 +10,11 @@ include 'Header.php';
 function fetch_customer_data($con)
 {   $date=  date('d-m-Y' );
 $invoiceno= date("dmY") . stripslashes(mt_rand());
-$uname= $_SESSION['username'];
-$sql="SELECT * FROM User1 WHERE Name='$uname'";
-$stid=oci_parse($con,$sql);
-oci_execute($stid);//
-$row=oci_fetch_array($stid);
-$user_id=$row['USER_ID'];
-$select_customer ="SELECT * FROM USER1 WHERE USER_ID ='$user_id'";// added user_id is here.
-$run_customer =oci_parse($con, $select_customer);
+$row = user_from_session($con);
+$user_id = $row['USER_ID'] ?? 0;
+$select_customer = "SELECT * FROM USER1 WHERE USER_ID = :id";
+$run_customer = oci_parse($con, $select_customer);
+oci_bind_by_name($run_customer, ':id', $user_id);
 oci_execute($run_customer);
 
 $output = '
@@ -149,7 +146,7 @@ return $output;
 if(isset($_POST["action"]))
 {
 include('pdf.php');
-$file_name = md5(rand()) . '.pdf';
+$file_name = tempnam(sys_get_temp_dir(), 'inv');
 $html_code = '<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
 integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">';
 $html_code .= fetch_customer_data($con);
@@ -161,44 +158,15 @@ $file = $pdf->output();
 file_put_contents($file_name, $file);
 
 // calling user name from the log in  profile
-$uname= $_SESSION['username'];
-$sql="SELECT * FROM User1 WHERE Name='$uname'";
-$stid=oci_parse($con,$sql);
-oci_execute($stid);//
-while($row = oci_fetch_assoc($stid)){
-
-$customer_email=$row['EMAIL'];
-
-
-require 'class/class.phpmailer.php';
-$mail = new PHPMailer;
-$mail->IsSMTP();								//Sets Mailer to send message using SMTP
-$mail->Host = 'smtp.gmail.com';		//Sets the SMTP hosts of your Email hosting, this for Godaddy
-$mail->Port = '587';								//Sets the default SMTP server port
-$mail->SMTPAuth = true;							//Sets SMTP authentication. Utilizes the Username and Password variables
-$mail->Username = 'hero690358@gmail.com';					//Sets SMTP username
-$mail->Password = 'Casper@77';					//Sets SMTP password
-$mail->SMTPSecure = 'tls';							//Sets connection prefix. Options are "", "ssl" or "tls"
-$mail->From = 'hero690358@gmail.com';			//Sets the From email address for the message
-$mail->FromName = 'Clecks Emarket';
-$address = array  ($customer_email);//Sets the From name of the message
-while (list ($key, $val) = each ($address)) {
-$mail->AddAddress	($val);}					//Adds a "To" address
-$mail->WordWrap = 50;							//Sets word wrapping on the body of the message to a given number of characters
-$mail->IsHTML(true);							//Sets message type to HTML
-$mail->AddAttachment($file_name);     				//Adds an attachment from a path on the filesystem
-$mail->Subject = 'Invoice Details';			//Sets the Subject of the message
-$mail->Body = 'Please Find Invoice details in attach PDF File.';				//An HTML or plain text message body
-if($mail->Send())								//Send an Email. Return true on success or false on error
-{
-$message = '<label class="alert alert-success"> Dear Customer  Invoice of your product has been emailed to you successfully.</label>';
-}
-else
-{
-$message = '<label class="alert alert-danger"> Dear Customer Invoice  of your product could not be mailed please do  check your email address or contact our admin  with this email .</label>';
+require_once __DIR__ . '/config/mailer.php';
+$customer = user_from_session($con);
+$customer_email = $customer['EMAIL'] ?? '';
+if (send_mail($customer_email, 'Invoice details', '<p>The invoice is attached.</p>', [$file_name])) {
+$message = '<p>The invoice was emailed to you.</p>';
+} else {
+$message = '<p>The invoice could not be emailed. Check the address, or set the mail password in .env.</p>';
 }
 unlink($file_name);
-}
 }
 
 

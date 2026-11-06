@@ -84,8 +84,10 @@ $search_terms .= "%";
 }
 
 
-$sql = "SELECT * FROM Product WHERE LOWER(Product_Name) LIKE  '%$search_terms%'";
+$sql = "SELECT * FROM Product WHERE LOWER(Product_Name) LIKE :term";
 $stid = oci_parse($con, $sql);
+$pattern = '%' . strtolower($search_terms) . '%';
+oci_bind_by_name($stid, ':term', $pattern);
 oci_execute($stid);
 $output='';
 
@@ -95,49 +97,7 @@ while($row = oci_fetch_array($stid))
 
 ?>
 
-                                <div class="col-md-4">
-                                    <div style="border:1px solid #333;width:250px; background-color:#f1f1f1; border-radius:5px;margin-bottom:8px; margin-left:50px;  margin-right:90px; padding:20px;"
-                                        align="center">
-                                        <form method="post" action="add_cart.php">
-
-                                            <img src="<?php echo $row["IMAGE"]; ?>" style="width:100px;height:100px;" />
-                                            <br>
-
-                                            <h4 class="text-info"><?php echo $row["PRODUCT_NAME"];?></h4>
-                                            <h4 class="text-info"><?php echo $row["CATEGORY"];?></h4>
-
-                                            <h4 class="text-info">£ <?php echo $row["PRICE"]?></h4>
-
-                                            <input type="number" name="hidden_quantity" value="" class="form-control"
-                                                id="quantity" required />
-
-                                            <input type="hidden" name="hidden_name"
-                                                value="<?php echo ["PRODUCT_NAME"];?>" />
-
-                                            <input type="hidden" name="hidden_price"
-                                                value="<?php echo $row["PRICE"]?>" />
-                                            <br>
-                                            <input type="submit" name="submit" value="Add to cart"
-                                                class="btn btn-primary btn-block" autocomplete="off">
-
-
-
-
-
-
-                                            <div class="overlay">
-                                                <h2 class="text">Information:<?php echo $row["INFORMATION"]; ?></h2>
-                                                <h3 class="text-info1">Allergic info:<?php echo $row["ALLERGY_INFO"]; ?>
-                                                </h3>
-                                            </div>
-                                        </form>
-                                        <form method="post" action="review.php">
-                                            <input type="hidden" name="id" value="<?php echo $row["PRODUCT_ID"];?>">
-                                            <button style="margin-top:10px;" name="submit" type="submit"
-                                                class="btn btn-outline-secondary">Reviews</button>
-                                        </form>
-                                    </div>
-                                </div>
+                                <?php echo product_card($row); ?>
                                 <?php
 
 }
@@ -202,8 +162,8 @@ while ($row=oci_fetch_assoc($stid))
 
                                     <label class="d-flex form-check-label">
                                         <input type="checkbox" class="form-check-input product_check"
-                                            value="<?php echo $row['SHOP_NAME']; ?>" id="shop">
-                                        <?php echo $row['SHOP_NAME']; ?>
+                                            value="<?php echo h($row['SHOP_NAME']); ?>" id="shop">
+                                        <?php echo h($row['SHOP_NAME']); ?>
                                     </label>
                                 </div>
                             </li>
@@ -231,8 +191,8 @@ while ($row=oci_fetch_array($stid))
 
                                     <label class="d-flex form-check-label">
                                         <input type="checkbox" class="form-check-input product_check"
-                                            value="<?php echo $row['CATEGORY'];?>" id="cat">
-                                        <?php echo $row['CATEGORY'];?>
+                                            value="<?php echo h($row['CATEGORY']);?>" id="cat">
+                                        <?php echo h($row['CATEGORY']);?>
                                     </label>
                                 </div>
                             </li>

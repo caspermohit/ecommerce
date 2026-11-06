@@ -1,12 +1,25 @@
 <?php
 include'header.php';
-if(isset($_GET['email']) && isset($_GET['vkey']) )
-{
-$email=$_GET['email'];
-$vkey=$_GET['vkey'];
-$error_message1="";
-$success_message='CONGRATULATIONS!';
-$success_message1='Your account has been activated, you can now login.';
+if (isset($_GET['email'], $_GET['vkey'])) {
+    $email = (string) $_GET['email'];
+    $vkey = (string) $_GET['vkey'];
+    $matched = false;
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) && preg_match('/^[a-f0-9]{32}$/', $vkey)) {
+        $used = bin2hex(random_bytes(16));
+        $stid = oci_parse($con, 'UPDATE User1 SET vkey = :used WHERE Email = :email AND vkey = :vkey');
+        oci_bind_by_name($stid, ':used', $used);
+        oci_bind_by_name($stid, ':email', $email);
+        oci_bind_by_name($stid, ':vkey', $vkey);
+        if (oci_execute($stid) && oci_num_rows($stid) > 0) {
+            $matched = true;
+        }
+    }
+    if ($matched) {
+        $success_message = 'Account confirmed';
+        $success_message1 = 'You can sign in.';
+    } else {
+        $error_message = 'That confirmation link is not valid.';
+    }
 }
 
 else

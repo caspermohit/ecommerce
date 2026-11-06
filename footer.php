@@ -13,29 +13,28 @@
                 </ul>
             </div>
             <div class="col-xs-12 col-sm-4 col-md-4">
-                <h5>Accounts</h5>
+                <h5>Account</h5>
                 <ul class="list-unstyled quick-links">
-                    <li><a href="javascript:void();"><i class="fa fa-angle-double-right"></i>Account</a></li>
-                    <li><a id="button-a" href="checkout.php"><i class="fa fa-angle-double-right" onclick="myFunction()"></i>mycart</a></li>
-                    <li><a href="javascript:void();"><i class="fa fa-angle-double-right"></i>my favourite</a></li>
+                    <?php if (!empty($_SESSION['username'])): ?>
+                    <li><a href="customerprofile.php">Account</a></li>
+                    <li><a href="checkout.php">Cart</a></li>
+                    <?php else: ?>
+                    <li><a href="signup.php">Register</a></li>
+                    <li><a href="login.php">Sign in</a></li>
+                    <?php endif; ?>
                 </ul>
             </div>
             <div class="col-xs-12 col-sm-4 col-md-4">
-                <h5>Social</h5>
+                <h5>Email</h5>
                 <ul class="list-unstyled quick-links">
-                    <li><a href="javascript:void();"><i class="fa fa-facebook"></i>facebook</a></li>
-                    <li><a href="javascript:void();"><i class="fa fa-twitter"></i>twitter</a></li>
-                    <li><a href="javascript:void();"><i class="fa fa-instagram"></i>instagram</a></li>
-                    <li><a href="javascript:void();"><i class="fa fa-google-plus"></i>google+</a></li>
-                    <li><a href="" title="Design and developed by"><i class="fa fa-envelope"></i>Email</a></li>
+                    <li><a href="mailto:clecks.emarket@gmail.com">clecks.emarket@gmail.com</a></li>
                 </ul>
             </div>
         </div>
         <div class="row">
             <div class="col-xs-12 col-sm-12 col-md-12 mt-2 mt-sm-2 text-center text-white">
                 <p><u><a href="index.php">clecksemarket.com</a></u> </p>
-                <p class="h6">Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved by<a class="text-green ml-2" href="index.php"
-                        target="_blank">clecksemarket</a></p>
+                <p class="h6">Copyright <script>document.write(new Date().getFullYear());</script> Cleck E-market</p>
             </div>
         </div>
     </div>

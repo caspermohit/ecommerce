@@ -11,11 +11,8 @@
         <section class="hero animated fadeIn scrollable">
             <div class="background-image" style="background-image: url(image/bg_2.jpg);"></div>
             <div class="hero-content-area" style="color:black;">
-                <strong>
-                    <h1>About Us</h1>
-                    <h3>Know more About us.</h3>
-
-
+                    <h1>About Cleck E-market</h1>
+                    <p>Food from shops in Cleckhuddersfax.</p>
             </div>
         </section>
         <section>
@@ -23,60 +20,21 @@
                 <div class="row mx-lg-n5 d-flex">
                     <div class="col py-3 px-lg-5">
                         <div>
-                            <img src="image/about.jpg" style="display:flex; width:500px;">
+                            <img src="image/about.jpg" alt="Shop produce" style="display:flex; width:500px; max-width:100%; height:auto;">
                         </div>
                     </div>
                     <div class="col py-3 px-lg-5">
                         <div class="row justify-content-start py-5">
                             <div class="col-md-12 heading-section ftco-animate">
 
-                                <h2 class="mb-4">Welcome to Cleck's E-Mart</h2>
-                                <p>Feed your family the best with quality food products and quality prices.</p>
+                                <h2 class="mb-4">Shops</h2>
+                                <p>These traders list products on Cleck E-market.</p>
                                 <div class="container mt-3">
-                                    <div class="mt-3">
-                                        <button class="btn btn-info btn-block" title="welcome to the trader of fruits"
-                                            content="wertyuiujhgfdsdfghnbvcx">
-                                            <a href="product.php">Fresh Mart<span
-                                                    class="icon-angle-double-right"></span></a>
-
-                                        </button>
-
-                                    </div>
-
-                                    <div class="mt-3">
-                                        <button class="btn btn-info btn-block" title="welcome to the trader of fruits"
-                                            content="wertyuiujhgfdsdfghnbvcx">
-                                            <a href="product.php">Fresh Meat<span
-                                                    class="icon-angle-double-right"></span></a>
-
-                                        </button>
-                                    </div>
-                                    <div class="mt-3">
-                                        <button class="btn btn-info btn-block" title="welcome to the trader of fruits"
-                                            content="wertyuiujhgfdsdfghnbvcx">
-                                            <a href="product.php">Fresh Bakery<span
-                                                    class="icon-angle-double-right"></span></a>
-
-                                        </button>
-
-                                    </div>
-                                    <div class="mt-3">
-                                        <button class="btn btn-info btn-block" title="welcome to the trader of fruits"
-                                            content="wertyuiujhgfdsdfghnbvcx">
-                                            <a href="product.php">Fish Shop<span
-                                                    class="icon-angle-double-right"></span></a>
-
-                                        </button>
-
-                                    </div>
-                                    <div class="mt-3">
-                                        <button class="btn btn-info btn-block" title="welcome to the trader of fruits">
-                                            <a href="product.php">Fresh Deli<span
-                                                    class="icon-angle-double-right"></span></a>
-
-                                        </button>
-
-                                    </div>
+                                    <p class="mt-3"><a class="btn btn-info btn-block" href="product.php">Fresh Mart</a></p>
+                                    <p class="mt-3"><a class="btn btn-info btn-block" href="product.php">Fresh Meat</a></p>
+                                    <p class="mt-3"><a class="btn btn-info btn-block" href="product.php">Fresh Bakery</a></p>
+                                    <p class="mt-3"><a class="btn btn-info btn-block" href="product.php">Fish Shop</a></p>
+                                    <p class="mt-3"><a class="btn btn-info btn-block" href="product.php">Fresh Deli</a></p>
                                 </div>
                             </div>
                         </div>
@@ -87,254 +45,6 @@
 
 
 
-
-        <div class="container cta-100  bg-light">
-            <!-- Section heading -->
-            <h2 class="font-weight-bold mb-4 pb-2 text-center">Testimonials</h2>
-            <!-- Section description -->
-            <h4 class="text-center w-responsive mx-auto mb-5"><strong>Here are sme of the review given by fully
-                    satisfied customers</strong></h4>
-            <br>
-            <div class="container">
-                <div class="row blog">
-                    <div class="col-md-12">
-                        <div id="blogCarousel" class="carousel slide container-blog" data-ride="carousel">
-                            <ol class="carousel-indicators">
-                                <li data-target="#blogCarousel" data-slide-to="0" class="active"></li>
-                                <li data-target="#blogCarousel" data-slide-to="1"></li>
-                            </ol>
-                            <!-- Carousel items -->
-                            <div class="carousel-inner">
-                                <div class="carousel-item active">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="item-box-blog">
-                                                <div class="item-box-blog-image">
-                                                    <!--Date-->
-                                                    <div class="item-box-blog-date bg-blue-ui white"> <span
-                                                            class="mon">new</span> </div>
-                                                    <!--Image-->
-                                                    <figure> <img alt="" src="image/person_1.jpg"> </figure>
-                                                </div>
-                                                <div class="item-box-blog-body">
-                                                    <!--Heading-->
-                                                    <div class="item-box-blog-heading">
-                                                        <a href="#" tabindex="0">
-                                                            <h5>Iron man</h5>
-                                                        </a>
-                                                    </div>
-                                                    <!--Data-->
-                                                    <div class="item-box-blog-data" style="padding: px 15px;">
-                                                        <p><i class="fa fa-user-o"></i> Admin, <i
-                                                                class="fa fa-comments-o"></i> Comments(3)</p>
-                                                    </div>
-                                                    <!--Text-->
-                                                    <div class="item-box-blog-text">
-                                                        <p>Lorem ipsum dolor sit amet, adipiscing. Lorem ipsum dolor sit
-                                                            amet, consectetuer adipiscing. Lorem ipsum dolor sit amet,
-                                                            adipiscing. Lorem ipsum dolor sit amet, adipiscing. Lorem
-                                                            ipsum dolor sit amet, consectetuer adipiscing. Lorem ipsum
-                                                            dolor.</p>
-                                                    </div>
-                                                    <div class="mt"> <a href="#" tabindex="0"
-                                                            class="btn bg-blue-ui white read">read more</a> </div>
-                                                    <!--Read More Button-->
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="item-box-blog">
-                                                <div class="item-box-blog-image">
-                                                    <!--Date-->
-                                                    <div class="item-box-blog-date bg-blue-ui white"> <span
-                                                            class="mon">new</span> </div>
-                                                    <!--Image-->
-                                                    <figure> <img alt="" src="image/person_2.jpg"> </figure>
-                                                </div>
-                                                <div class="item-box-blog-body">
-                                                    <!--Heading-->
-                                                    <div class="item-box-blog-heading">
-                                                        <a href="#" tabindex="0">
-                                                            <h5>spiderman</h5>
-                                                        </a>
-                                                    </div>
-                                                    <!--Data-->
-                                                    <div class="item-box-blog-data" style="padding: px 15px;">
-                                                        <p><i class="fa fa-user-o"></i> Admin, <i
-                                                                class="fa fa-comments-o"></i> Comments(3)</p>
-                                                    </div>
-                                                    <!--Text-->
-                                                    <div class="item-box-blog-text">
-                                                        <p>Lorem ipsum dolor sit amet, adipiscing. Lorem ipsum dolor sit
-                                                            amet, consectetuer adipiscing. Lorem ipsum dolor sit amet,
-                                                            adipiscing. Lorem ipsum dolor sit amet, adipiscing. Lorem
-                                                            ipsum dolor sit amet, consectetuer adipiscing. Lorem ipsum
-                                                            dolor.</p>
-                                                    </div>
-                                                    <div class="mt"> <a href="#" tabindex="0"
-                                                            class="btn bg-blue-ui white read">read more</a> </div>
-                                                    <!--Read More Button-->
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="item-box-blog">
-                                                <div class="item-box-blog-image">
-                                                    <!--Date-->
-                                                    <div class="item-box-blog-date bg-blue-ui white"> <span
-                                                            class="mon">new</span> </div>
-                                                    <!--Image-->
-                                                    <figure> <img alt="" src="image/person_3.jpg"> </figure>
-                                                </div>
-                                                <div class="item-box-blog-body">
-                                                    <!--Heading-->
-                                                    <div class="item-box-blog-heading">
-                                                        <a href="#" tabindex="0">
-                                                            <h5>Thor</h5>
-                                                        </a>
-                                                    </div>
-                                                    <!--Data-->
-                                                    <div class="item-box-blog-data" style="padding: px 15px;">
-                                                        <p><i class="fa fa-user-o"></i> Admin, <i
-                                                                class="fa fa-comments-o"></i> Comments(3)</p>
-                                                    </div>
-                                                    <!--Text-->
-                                                    <div class="item-box-blog-text">
-                                                        <p>Lorem ipsum dolor sit amet, adipiscing. Lorem ipsum dolor sit
-                                                            amet, consectetuer adipiscing. Lorem ipsum dolor sit amet,
-                                                            adipiscing. Lorem ipsum dolor sit amet, adipiscing. Lorem
-                                                            ipsum dolor sit amet, consectetuer adipiscing. Lorem ipsum
-                                                            dolor.</p>
-                                                    </div>
-                                                    <div class="mt"> <a href="#" tabindex="0"
-                                                            class="btn bg-blue-ui white read">read more</a> </div>
-                                                    <!--Read More Button-->
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!--.row-->
-                                </div>
-                                <!--.item-->
-                                <div class="carousel-item ">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="item-box-blog">
-                                                <div class="item-box-blog-image">
-                                                    <!--Date-->
-                                                    <div class="item-box-blog-date bg-blue-ui white"> <span
-                                                            class="mon">new</span> </div>
-                                                    <!--Image-->
-                                                    <figure> <img alt="" src="image/person_4.jpg"> </figure>
-                                                </div>
-                                                <div class="item-box-blog-body">
-                                                    <!--Heading-->
-                                                    <div class="item-box-blog-heading">
-                                                        <a href="#" tabindex="0">
-                                                            <h5>Harry potter</h5>
-                                                        </a>
-                                                    </div>
-                                                    <!--Data-->
-                                                    <div class="item-box-blog-data" style="padding: px 15px;">
-                                                        <p><i class="fa fa-user-o"></i> Admin, <i
-                                                                class="fa fa-comments-o"></i> Comments(3)</p>
-                                                    </div>
-                                                    <!--Text-->
-                                                    <div class="item-box-blog-text">
-                                                        <p>Lorem ipsum dolor sit amet, adipiscing. Lorem ipsum dolor sit
-                                                            amet, consectetuer adipiscing. Lorem ipsum dolor sit amet,
-                                                            adipiscing. Lorem ipsum dolor sit amet, adipiscing. Lorem
-                                                            ipsum dolor sit amet, consectetuer adipiscing. Lorem ipsum
-                                                            dolor.</p>
-                                                    </div>
-                                                    <div class="mt"> <a href="#" tabindex="0"
-                                                            class="btn bg-blue-ui white read">read more</a> </div>
-                                                    <!--Read More Button-->
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="item-box-blog">
-                                                <div class="item-box-blog-image">
-                                                    <!--Date-->
-                                                    <div class="item-box-blog-date bg-blue-ui white"> <span
-                                                            class="mon">new</span> </div>
-                                                    <!--Image-->
-                                                    <figure> <img alt="" src="image/person_5.jpg"> </figure>
-                                                </div>
-                                                <div class="item-box-blog-body">
-                                                    <!--Heading-->
-                                                    <div class="item-box-blog-heading">
-                                                        <a href="#" tabindex="0">
-                                                            <h5>Captain America</h5>
-                                                        </a>
-                                                    </div>
-                                                    <!--Data-->
-                                                    <div class="item-box-blog-data" style="padding: px 15px;">
-                                                        <p><i class="fa fa-user-o"></i> Admin, <i
-                                                                class="fa fa-comments-o"></i> Comments(3)</p>
-                                                    </div>
-                                                    <!--Text-->
-                                                    <div class="item-box-blog-text">
-                                                        <p>Lorem ipsum dolor sit amet, adipiscing. Lorem ipsum dolor sit
-                                                            amet, consectetuer adipiscing. Lorem ipsum dolor sit amet,
-                                                            adipiscing. Lorem ipsum dolor sit amet, adipiscing. Lorem
-                                                            ipsum dolor sit amet, consectetuer adipiscing. Lorem ipsum
-                                                            dolor.</p>
-                                                    </div>
-                                                    <div class="mt"> <a href="#" tabindex="0"
-                                                            class="btn bg-blue-ui white read">read more</a> </div>
-                                                    <!--Read More Button-->
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="item-box-blog">
-                                                <div class="item-box-blog-image">
-                                                    <!--Date-->
-                                                    <div class="item-box-blog-date bg-blue-ui white"> <span
-                                                            class="mon">new</span> </div>
-                                                    <!--Image-->
-                                                    <figure> <img alt="" src="image/person_6.jpg"> </figure>
-                                                </div>
-                                                <div class="item-box-blog-body">
-                                                    <!--Heading-->
-                                                    <div class="item-box-blog-heading">
-                                                        <a href="#" tabindex="0">
-                                                            <h5>Black widow</h5>
-                                                        </a>
-                                                    </div>
-                                                    <!--Data-->
-                                                    <div class="item-box-blog-data" style="padding: px 15px;">
-                                                        <p><i class="fa fa-user-o"></i> Admin, <i
-                                                                class="fa fa-comments-o"></i> Comments(3)</p>
-                                                    </div>
-                                                    <!--Text-->
-                                                    <div class="item-box-blog-text">
-                                                        <p>Lorem ipsum dolor sit amet, adipiscing. Lorem ipsum dolor sit
-                                                            amet, consectetuer adipiscing. Lorem ipsum dolor sit amet,
-                                                            adipiscing. Lorem ipsum dolor sit amet, adipiscing. Lorem
-                                                            ipsum dolor sit amet, consectetuer adipiscing. Lorem ipsum
-                                                            dolor.</p>
-                                                    </div>
-                                                    <div class="mt"> <a href="#" tabindex="0"
-                                                            class="btn bg-blue-ui white read">read more</a> </div>
-                                                    <!--Read More Button-->
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!--.row-->
-                                </div>
-                                <!--.item-->
-                            </div>
-                            <!--.carousel-inner-->
-                        </div>
-                        <!--.Carousel-->
-                    </div>
-                </div>
-            </div>
-        </div>
 
     </div>
 
